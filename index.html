@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+
+<head>
+    <meta charset="UTF-8">
+    <title>比奇堡梗圖介紹 - 首頁</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Fredoka:wght@300..700&family=Huninn&family=Luckiest+Guy&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <nav>
+        <a href="index.html" class="active">首頁</a>
+        <a href="spongebob.html">海綿寶寶</a>
+        <a href="patrick.html">派大星</a>
+        <a href="squidward.html">章魚哥</a>
+        <a href="mrkrabs.html">蟹老闆</a>
+    </nav>
+    <div class="container">
+        <h1>比奇堡梗圖介紹</h1>
+        <div class="meme-card">
+            <p>歡迎來到海底最迷因的地方！比奇堡不僅住著一群有趣的生物，還產出了無數橫掃網路的經典梗圖。</p>
+            <p>在這裡，我們紀錄了海綿寶寶與他的朋友們最輝煌的「顏藝」時刻。點擊上方導覽列，開始探索吧！</p>
+            <img src="https://i.imgur.com/I7j5sWi.jpeg" alt="從今以後住在比奇堡 過著快樂的日子">
+        </div>
+
+        <div class="meme-form-card">
+            <h2>新增梗圖投稿</h2>
+            <p class="form-subtitle">分享你最愛的比奇堡經典瞬間！</p>
+            <form id="meme-upload-form">
+                <div class="form-group">
+                    <label for="meme-name">梗圖名稱</label>
+                    <input type="text" id="meme-name" placeholder="例如：我準備好了" required>
+                </div>
+
+                <!-- 圖片來源選擇 -->
+                <div class="form-group">
+                    <label>圖片取得方式</label>
+                    <div class="image-source-toggle">
+                        <input type="radio" id="source-file" name="image-source" value="file" checked>
+                        <label for="source-file" class="toggle-label">上傳檔案</label>
+
+                        <input type="radio" id="source-url" name="image-source" value="url">
+                        <label for="source-url" class="toggle-label">圖片連結</label>
+                    </div>
+                </div>
+
+                <!-- 上傳檔案區塊 -->
+                <div class="form-group image-input-group" id="group-file">
+                    <label for="meme-image">選擇圖片檔案</label>
+                    <div class="file-upload-wrapper">
+                        <input type="file" id="meme-image" accept="image/*" required>
+                        <span class="file-upload-btn">選擇圖片檔案</span>
+                    </div>
+                </div>
+
+                <!-- 輸入網址區塊 -->
+                <div class="form-group image-input-group" id="group-url" style="display: none;">
+                    <label for="meme-url">圖片網址</label>
+                    <input type="text" id="meme-url" placeholder="例如：https://i.imgur.com/xyz.jpeg">
+                </div>
+
+                <div class="form-group">
+                    <label for="meme-episode">出自哪一集</label>
+                    <input type="text" id="meme-episode" placeholder="例如：第 1 季第 11 集《超級猛男》" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="meme-character">主角是誰</label>
+                    <select id="meme-character" required>
+                        <option value="" disabled selected>請選擇角色...</option>
+                        <option value="spongebob">海綿寶寶</option>
+                        <option value="patrick">派大星</option>
+                        <option value="squidward">章魚哥</option>
+                        <option value="mrkrabs">蟹老闆</option>
+                        <option value="others">其他比奇堡居民</option>
+                    </select>
+                </div>
+
+                <div class="form-actions">
+                    <button type="submit" class="btn-submit">📤 送出投稿</button>
+                    <button type="reset" class="btn-clear">🧹 清除內容</button>
+                </div>
+            </form>
+        </div>
+    </div>
+    <footer>
+        <div class="footer-container">
+            <p>© 2026 比奇堡梗圖傳奇. 版權所有 🫧</p>
+            <div class="footer-links">
+                <a href="index.html">首頁</a> |
+                <a href="spongebob.html">海綿寶寶</a> |
+                <a href="patrick.html">派大星</a> |
+                <a href="squidward.html">章魚哥</a> |
+                <a href="mrkrabs.html">蟹老闆</a>
+            </div>
+        </div>
+    </footer>
+    <script>
+        // 取得 DOM 元素
+        const fileRadio = document.getElementById('source-file');
+        const urlRadio = document.getElementById('source-url');
+        const fileGroup = document.getElementById('group-file');
+        const urlGroup = document.getElementById('group-url');
+        const fileInput = document.getElementById('meme-image');
+        const urlInput = document.getElementById('meme-url');
+
+        // 切換輸入欄位的函式
+        function toggleImageSource() {
+            if (fileRadio.checked) {
+                fileGroup.style.display = 'block';
+                urlGroup.style.display = 'none';
+                fileInput.required = true;
+                urlInput.required = false;
+                urlInput.value = ''; // 切換時清空網址
+            } else {
+                fileGroup.style.display = 'none';
+                urlGroup.style.display = 'block';
+                fileInput.required = false;
+                urlInput.required = true;
+                fileInput.value = ''; // 切換時清空檔案
+                document.querySelector('.file-upload-btn').textContent = '選擇圖片檔案';
+            }
+        }
+
+        // 監聽單選按鈕切換
+        fileRadio.addEventListener('change', toggleImageSource);
+        urlRadio.addEventListener('change', toggleImageSource);
+
+        // 上傳檔案時更新按鈕文字的微互動
+        fileInput.addEventListener('change', function (e) {
+            var fileName = e.target.files[0] ? e.target.files[0].name : '選擇圖片檔案';
+            document.querySelector('.file-upload-btn').textContent = '📁 ' + fileName;
+        });
+
+        // 點擊清除時重設表單
+        document.getElementById('meme-upload-form').addEventListener('reset', function () {
+            document.querySelector('.file-upload-btn').textContent = '選擇圖片檔案';
+            // 延遲執行，確保表單重設完畢後才呼叫切換函式回復預設
+            setTimeout(toggleImageSource, 10);
+        });
+
+        // 提交表單提示
+        document.getElementById('meme-upload-form').addEventListener('submit', function (e) {
+            e.preventDefault();
+            alert('投稿成功！感謝您的分享（此為純前端展示功能）');
+            this.reset();
+            document.querySelector('.file-upload-btn').textContent = '選擇圖片檔案';
+            setTimeout(toggleImageSource, 10);
+        });
+
+        // 初始化狀態
+        toggleImageSource();
+    </script>
+</body>
+
+</html>
